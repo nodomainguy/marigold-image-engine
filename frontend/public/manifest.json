@@ -1,0 +1,17 @@
+{
+  "name": "Marigold — Image Compression",
+  "short_name": "Marigold",
+  "description": "Calm, fast parallel JPEG, PNG, and WebP compression with ephemeral RAM-only processing — never written to disk.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FCFBF8",
+  "theme_color": "#E86A17",
+  "icons": [
+    {
+      "src": "/marigold.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

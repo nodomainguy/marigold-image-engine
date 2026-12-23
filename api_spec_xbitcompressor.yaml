@@ -1,0 +1,63 @@
+openapi: 3.0.0
+info:
+  title: api_spec_xbitcompressor
+  version: 1.0.0
+paths:
+  /api/v1/compress:
+    post:
+      summary: COMPRESS IMAGE
+      operationId: c_users_conne_onedrive_documents_bruno_xbitcompressor_compress_image_yml
+      description: ''
+      tags:
+        - ''
+      responses:
+        '200':
+          description: ''
+      parameters:
+        - name: r
+          in: query
+          description: compression ratio
+          required: true
+          schema:
+            type: number
+            format: double
+          example: '0.125'
+        - name: s
+          in: query
+          description: |-
+            specific file size user
+            desires (in bytes)
+          required: false
+          schema:
+            type: integer
+            format: int32
+          example: '50000'
+      requestBody:
+        $ref: '#/components/requestBodies/compress_image'
+      servers:
+        - url: http://localhost:2006
+servers: []
+components:
+  schemas:
+    compress_image:
+      type: object
+      properties:
+        image:
+          type: object
+          properties:
+            type:
+              type: string
+            items:
+              type: object
+              properties:
+                type:
+                  type: string
+  requestBodies:
+    compress_image:
+      content:
+        multipart/form-data:
+          schema:
+            $ref: '#/components/schemas/compress_image'
+      description: ''
+      required: true
+  securitySchemes: {}

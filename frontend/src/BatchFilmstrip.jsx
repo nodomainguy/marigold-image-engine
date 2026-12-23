@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { CheckCircle2, AlertCircle, Loader2, RotateCcw, X, Clock, Layers } from "lucide-react";
-import { formatFileSize, getFormatLabel, getFileExtension } from "./utils.js";
+import { formatFileSize, getFormatLabel } from "./utils.js";
 
 export default function BatchFilmstrip({
   items = [],
@@ -10,27 +10,28 @@ export default function BatchFilmstrip({
   onRetry,
   compressing = false,
 }) {
-  const totalBytes = useMemo(() => {
-    return items.reduce((acc, i) => acc + (i.size || 0), 0);
-  }, [items]);
+  const totalBytes = useMemo(
+    () => items.reduce((acc, i) => acc + (i.size || 0), 0),
+    [items]
+  );
 
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="bg-card border border-border/70 rounded-2xl p-3 shrink-0 shadow-xs space-y-2">
+    <div className="glass-card rounded-2xl p-3 shrink-0 space-y-2">
       {/* Filmstrip Header */}
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2 min-w-0">
-          <Layers className="w-4 h-4 text-blue-500 shrink-0" />
-          <span className="text-xs font-bold uppercase tracking-wider text-text">
+          <Layers className="w-4 h-4 text-accent shrink-0" />
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-text">
             Batch Queue ({items.length})
           </span>
-          <span className="hidden sm:inline text-[11px] opacity-50 truncate">
-            Click to inspect image in preview canvas
+          <span className="hidden sm:inline text-[11px] text-text-muted truncate">
+            Select an item to inspect in the canvas
           </span>
         </div>
-        <div className="flex items-center gap-2 shrink-0 text-[11px] font-medium opacity-60">
-          <span>Total: {formatFileSize(totalBytes)}</span>
+        <div className="shrink-0 font-mono text-[11px] text-text-muted">
+          Total: {formatFileSize(totalBytes)}
         </div>
       </div>
 
@@ -38,8 +39,7 @@ export default function BatchFilmstrip({
       <div className="flex items-center gap-2.5 overflow-x-auto pb-1 pt-0.5 no-scrollbar scroll-smooth">
         {items.map((item, idx) => {
           const isSelected = item.id === selectedId;
-          const origFormat = getFormatLabel(item.file);
-          const formatLabel = origFormat;
+          const formatLabel = getFormatLabel(item.file);
 
           const isSuccess = item.status === "SUCCESS";
           const isProcessing = item.status === "PROCESSING";
@@ -55,14 +55,14 @@ export default function BatchFilmstrip({
             <div
               key={item.id}
               onClick={() => onSelect && onSelect(item.id)}
-              className={`group relative flex items-center gap-2.5 p-2 rounded-xl border shrink-0 transition-all cursor-pointer w-[200px] select-none ${
+              className={`group relative flex items-center gap-2.5 p-2 rounded-xl border shrink-0 transition-all duration-200 cursor-pointer w-[212px] select-none ${
                 isSelected
-                  ? "border-blue-500 bg-blue-500/10 shadow-xs ring-2 ring-blue-500/80"
-                  : "border-border/60 bg-background/50 hover:border-blue-400/50 hover:bg-black/5 dark:hover:bg-white/5 opacity-80 hover:opacity-100"
+                  ? "border-accent bg-accent-soft/75 ring-1 ring-accent/40 shadow-xs"
+                  : "border-border bg-surface-solid/60 hover:border-border-strong hover:bg-surface-elevated opacity-85 hover:opacity-100"
               }`}
             >
-              {/* Thumbnail + Format Overlay */}
-              <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-black/10 shrink-0 border border-border/40">
+              {/* Thumbnail */}
+              <div className="relative w-12 h-12 rounded-lg overflow-hidden control-well shrink-0 border border-border/70">
                 {item.previewUrl ? (
                   <img
                     src={item.previewUrl}
@@ -71,12 +71,11 @@ export default function BatchFilmstrip({
                     loading="lazy"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[10px] opacity-40 font-mono">
+                  <div className="w-full h-full flex items-center justify-center text-[10px] text-text-muted font-mono">
                     IMG
                   </div>
                 )}
-                {/* Index badge */}
-                <span className="absolute bottom-0.5 left-0.5 text-[9px] font-bold px-1 rounded bg-black/70 text-white leading-tight">
+                <span className="absolute bottom-0.5 left-0.5 font-mono text-[9px] font-semibold px-1 rounded bg-black/65 text-white leading-tight">
                   #{idx + 1}
                 </span>
               </div>
@@ -85,47 +84,48 @@ export default function BatchFilmstrip({
               <div className="min-w-0 flex-1 pr-4">
                 <div className="flex items-center gap-1">
                   {formatLabel && (
-                    <span className="text-[9px] font-bold px-1 py-0.2 rounded bg-blue-500/15 text-blue-500 shrink-0 leading-tight">
+                    <span className="font-mono text-[9px] font-semibold px-1 rounded bg-accent-soft text-accent border border-accent-border shrink-0 leading-tight">
                       {formatLabel}
                     </span>
                   )}
-                  <p className="text-xs font-semibold truncate text-text" title={item.name}>
+                  <p className="text-xs font-medium truncate text-text" title={item.name}>
                     {item.name}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-[10px] opacity-60 mt-0.5">
+                <div className="flex items-center gap-1 font-mono text-[10px] text-text-muted mt-0.5">
                   <span>{formatFileSize(item.size)}</span>
                   {item.dimensions && (
-                    <span>• {item.dimensions.width}×{item.dimensions.height}</span>
+                    <span className="truncate">
+                      · {item.dimensions.width}×{item.dimensions.height}
+                    </span>
                   )}
                 </div>
 
-                {/* Status Indicator */}
                 <div className="mt-1">
                   {isQueued && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-medium opacity-60">
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] text-text-muted">
                       <Clock className="w-2.5 h-2.5" />
                       Queued
                     </span>
                   )}
 
                   {isProcessing && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-blue-500 animate-pulse">
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-accent">
                       <Loader2 className="w-2.5 h-2.5 animate-spin" />
-                      Compressing...
+                      Compressing…
                     </span>
                   )}
 
                   {isSuccess && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-green-500">
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-success">
                       <CheckCircle2 className="w-2.5 h-2.5" />
-                      {savedPct}% saved
+                      -{savedPct}% saved
                     </span>
                   )}
 
                   {isError && (
-                    <div className="inline-flex items-center gap-1 text-[10px] text-red-500 font-medium">
+                    <div className="inline-flex items-center gap-1 text-[10px] text-danger font-medium">
                       <AlertCircle className="w-2.5 h-2.5" />
                       <span>Failed</span>
                       {onRetry && (
@@ -135,7 +135,7 @@ export default function BatchFilmstrip({
                             e.stopPropagation();
                             onRetry(item.id);
                           }}
-                          className="p-0.5 hover:bg-red-500/10 rounded"
+                          className="p-0.5 hover:bg-danger-soft rounded cursor-pointer"
                           title="Retry"
                         >
                           <RotateCcw className="w-2.5 h-2.5" />
@@ -146,7 +146,6 @@ export default function BatchFilmstrip({
                 </div>
               </div>
 
-              {/* Remove button (hidden while compressing or disabled) */}
               {!compressing && onRemove && (
                 <button
                   type="button"
@@ -154,7 +153,7 @@ export default function BatchFilmstrip({
                     e.stopPropagation();
                     onRemove(item.id);
                   }}
-                  className="absolute top-1.5 right-1.5 p-1 rounded-md opacity-40 hover:opacity-100 hover:bg-black/10 dark:hover:bg-white/10 hover:text-red-500 transition-all cursor-pointer"
+                  className="absolute top-1.5 right-1.5 p-1 rounded-full text-text-muted hover:text-danger hover:bg-danger-soft transition-colors cursor-pointer"
                   title="Remove from batch"
                 >
                   <X className="w-3 h-3" />
@@ -167,4 +166,3 @@ export default function BatchFilmstrip({
     </div>
   );
 }
-

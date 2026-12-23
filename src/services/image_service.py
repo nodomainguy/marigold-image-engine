@@ -100,7 +100,7 @@ class ImageService:
 
     def _compress_jpeg(self) -> bytes:
         image_buffer: vips.Image = vips.Image.new_from_buffer(
-            self._get_buffer(), "", access="sequential"
+            self._get_buffer(), ""
         ).autorot()
         # autorot() bakes the orientation into the image, so we don't need to worry about it later. after this we can remove the orientation metadata from the image.
         target_image: vips.Image = self._remove_metadata(image_buffer)
@@ -118,7 +118,7 @@ class ImageService:
 
     def _compress_png(self) -> bytes:
         image_buffer: vips.Image = vips.Image.new_from_buffer(
-            self._get_buffer(), "", access="sequential"
+            self._get_buffer(), ""
         ).autorot()
         target_image: vips.Image = self._remove_metadata(image_buffer)
 
@@ -131,7 +131,7 @@ class ImageService:
 
     def _compress_webp(self) -> bytes:
         image_buffer: vips.Image = vips.Image.new_from_buffer(
-            self._get_buffer(), "", access="sequential"
+            self._get_buffer(), ""
         ).autorot()
         target_image: vips.Image = self._remove_metadata(image_buffer)
 

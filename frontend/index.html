@@ -1,18 +1,50 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>xBitCompressor — Image Compression Tool</title>
+    <title>Marigold — Ephemeral RAM-Only Image Compression</title>
+    <meta
+      name="description"
+      content="Calm, parallel JPEG, PNG, and WebP image compression with ephemeral RAM-only processing — never written to disk, purged immediately after compression or on exit."
+    />
+    <meta name="theme-color" content="#FCFBF8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12100E" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Marigold — Ephemeral Image Compression" />
+    <meta
+      property="og:description"
+      content="Compress single or batch JPEG, PNG, and WebP images in parallel. Streamed directly into RAM, never written to disk, purged immediately after compression or on exit."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/marigold.svg" />
+    <link rel="apple-touch-icon" href="/marigold.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <script>
-      (function() {
-        const saved = localStorage.getItem('darkMode');
-        if (saved === 'false') {
-          document.documentElement.classList.remove('dark');
-        } else {
-          document.documentElement.classList.add('dark');
-        }
+      (function () {
+        try {
+          var saved = localStorage.getItem("marigold-theme");
+          if (saved === null) {
+            var legacy = localStorage.getItem("darkMode");
+            if (legacy === "true") saved = "dark";
+            else if (legacy === "false") saved = "light";
+          }
+          var useDark =
+            saved === "dark" ||
+            (saved === null &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (useDark) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch (e) {}
       })();
     </script>
   </head>
